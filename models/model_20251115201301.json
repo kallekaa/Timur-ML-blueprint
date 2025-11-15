@@ -1,0 +1,35 @@
+{
+  "model_id": "20251115201301",
+  "model_name": "linear_regression",
+  "model_type": "linear_regression",
+  "train_metrics": {
+    "mape": 4.863508757317761,
+    "rmse": 16.84076901735231,
+    "r2": 0.9383010097152333
+  },
+  "test_metrics": {
+    "mape": 3.8391015387902323,
+    "rmse": 19.9705106028524,
+    "r2": 0.8335146472529635
+  },
+  "feature_columns": [
+    "adj_close",
+    "close",
+    "daily_return",
+    "high",
+    "lag_close_1",
+    "lag_close_2",
+    "lag_close_3",
+    "lag_close_4",
+    "lag_close_5",
+    "low",
+    "ma_10",
+    "ma_20",
+    "ma_5",
+    "open",
+    "volume"
+  ],
+  "target_column": "target_close_t_plus_3",
+  "selection_metric": "test_rmse",
+  "hyperparameters": {}
+}
