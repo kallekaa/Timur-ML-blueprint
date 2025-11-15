@@ -1,0 +1,56 @@
+﻿data_source:
+  ticker: TSLA
+  interval: 1d
+  start_date: '2023-01-01'
+  end_date: null
+
+database:
+  path: data/tesla.db
+  tables:
+    raw: raw_staging
+    features: features
+    performance: model_performance
+    predictions: predictions
+
+feature_engineering:
+  moving_average_windows: [5, 10, 20]
+  lag_days: 5
+  daily_return: true
+  target_horizon: 3
+  drop_incomplete_rows: false
+
+training:
+  test_ratio: 0.1
+  test_days: null
+  random_seed: 667
+  scaling: standardize
+  model_selection_metric: test_rmse
+  models:
+    - name: linear_regression
+      type: linear_regression
+      params: {}
+    - name: random_forest
+      type: random_forest
+      params:
+        n_estimators: 300
+        max_depth: null
+        min_samples_split: 2
+        min_samples_leaf: 1
+    - name: gradient_boosting
+      type: gradient_boosting
+      params:
+        n_estimators: 400
+        learning_rate: 0.05
+        max_depth: 3
+
+inference:
+  rows_for_prediction: 5
+  include_test_data: true
+  prediction_split_label: inference
+
+paths:
+  models_dir: models
+  metrics_filename_pattern: model_{model_id}.json
+
+visualization:
+  history_window_days: 365
